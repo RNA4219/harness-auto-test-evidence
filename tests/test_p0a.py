@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
+from unittest.mock import patch
 
+from hate import schema_resources
 from hate.p0a import PrecheckError, generate_p0a
 from hate.p0a_support import _schema_validation_hits
 
@@ -414,6 +416,26 @@ def test_p0a_schema_validation_accepts_unknown_fields_per_registry_policy(tmp_pa
     run_record = read_json(tmp_path / "schema-valid-output" / "HATE-run.json")
     run_record["payload"]["unknown_preserved_field"] = "kept-for-forward-compat"
     assert _schema_validation_hits([run_record]) == []
+
+
+def test_p0a_schema_validation_reuses_registry_per_call(tmp_path: Path) -> None:
+    generate_p0a(FIXTURE_INPUT, tmp_path / "schema-registry-output", source_version="test")
+    run_record = read_json(tmp_path / "schema-registry-output" / "HATE-run.json")
+    invalid = dict(run_record)
+    del invalid["record_id"]
+
+    with patch.object(schema_resources, "iter_schemas", wraps=schema_resources.iter_schemas) as schemas:
+        assert _schema_validation_hits([]) == []
+        assert schemas.call_count == 0
+
+        hits = _schema_validation_hits([run_record, invalid, invalid])
+        assert len(hits) == 1
+        assert hits[0]["code"] == "HATE-DQ-015"
+        assert "record_id is required" in hits[0]["message"]
+        assert schemas.call_count == 1
+
+        assert _schema_validation_hits([run_record]) == []
+        assert schemas.call_count == 2
 
 
 def test_p0a_schema_validation_invalid_decision_enum_is_dq_015(tmp_path: Path) -> None:

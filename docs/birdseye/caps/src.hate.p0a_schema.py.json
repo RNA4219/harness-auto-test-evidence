@@ -2,9 +2,9 @@
   "path": "src/hate/p0a_schema.py",
   "role": "implementation",
   "kind": "py",
-  "sha256": "7f45c5c69fb63bed2fe9c7cd0ac65ac2cdc6254aa63f07401e8b07db9a590806",
-  "line_count": 115,
-  "size_bytes": 4995,
+  "sha256": "b6b96126b121dd6099b7a78fc7ab8df400460c2dd0131bb61cedf780aa431c25",
+  "line_count": 137,
+  "size_bytes": 5462,
   "headings": [],
   "imports": [
     ".p0a_constants",
@@ -12,6 +12,7 @@
     ".schema_resources",
     "__future__",
     "re",
+    "referencing",
     "typing"
   ],
   "links": [],
