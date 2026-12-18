@@ -2,17 +2,19 @@
   "path": "tests/test_p0a.py",
   "role": "test",
   "kind": "py",
-  "sha256": "982060adc84dd7d3c5c72ec0a3bdc7fbbf25e8b61a0b39e645670d955579ccd4",
-  "line_count": 695,
-  "size_bytes": 34139,
+  "sha256": "d7a8871a36ab099a4a287f8cf67a785e4ffe5be201f042ecc0c906cab4f87c96",
+  "line_count": 717,
+  "size_bytes": 35065,
   "headings": [],
   "imports": [
     "__future__",
+    "hate",
     "hate.p0a",
     "hate.p0a_support",
     "json",
     "pathlib",
-    "shutil"
+    "shutil",
+    "unittest.mock"
   ],
   "links": [],
   "depends_on": [

@@ -3,11 +3,18 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from referencing import Registry
+
 from .p0a_constants import SCHEMA_VERSION
 from .p0a_io import (
     _dq,
 )
-from .schema_resources import read_schema, validate_schema_instance
+from .schema_resources import (
+    _validate_schema_instance_with_registry,
+    build_schema_registry,
+    read_schema,
+    validate_schema_instance,
+)
 
 
 def _schema_validation_hits(records: list[dict[str, Any]]) -> list[dict[str, str]]:
@@ -21,12 +28,15 @@ def _schema_validation_hits(records: list[dict[str, Any]]) -> list[dict[str, str
             flattened.append(record)
         elif not isinstance(record, dict):
             hits.append(_dq("HATE-DQ-015", "schema validation failed: generated record is not an object", "generated-record"))
+    registry: Registry[Any] | None = None
     for record in flattened:
         schema_name = _schema_name_for_generated_record(record)
         if not schema_name:
             continue
+        if registry is None:
+            registry = build_schema_registry()
         schema = _load_hate_schema(schema_name)
-        for error in _validate_schema_value(record, schema, "$"):
+        for error in _validate_schema_value(record, schema, "$", registry=registry):
             hit = _dq("HATE-DQ-015", f"schema validation failed: {error}", _schema_source_ref(record, schema_name))
             key = (hit["code"], hit["message"], hit["source_ref"])
             if key in seen_hits:
@@ -72,9 +82,21 @@ def _schema_source_ref(record: dict[str, Any], schema_name: str) -> str:
 def _load_hate_schema(name: str) -> dict[str, Any]:
     return read_schema(name)
 
-def _validate_schema_value(value: Any, schema: dict[str, Any], path: str, _root_schema: dict[str, Any] | None = None) -> list[str]:
+def _validate_schema_value(
+    value: Any,
+    schema: dict[str, Any],
+    path: str,
+    _root_schema: dict[str, Any] | None = None,
+    *,
+    registry: Registry[Any] | None = None,
+) -> list[str]:
     del _root_schema
-    return [_format_jsonschema_error(error, path) for error in validate_schema_instance(value, schema)]
+    errors = (
+        validate_schema_instance(value, schema)
+        if registry is None
+        else _validate_schema_instance_with_registry(value, schema, registry)
+    )
+    return [_format_jsonschema_error(error, path) for error in errors]
 
 def _format_jsonschema_error(error: Any, root_path: str) -> str:
     suffix = "".join(f"[{part}]" if isinstance(part, int) else f".{part}" for part in error.absolute_path)

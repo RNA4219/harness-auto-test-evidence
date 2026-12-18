@@ -1,5 +1,5 @@
 {
-  "generated_at": "83cc5e3ed73d",
+  "generated_at": "5c44c95a50fd",
   "schema_version": "HATE-birdseye/v1",
   "nodes": {
     ".github/ISSUE_TEMPLATE/bug.yml": {
@@ -10442,9 +10442,9 @@
     "src/hate/p0a_schema.py": {
       "role": "implementation",
       "caps": "docs/birdseye/caps/src.hate.p0a_schema.py.json",
-      "sha256": "7f45c5c69fb63bed2fe9c7cd0ac65ac2cdc6254aa63f07401e8b07db9a590806",
-      "line_count": 115,
-      "size_bytes": 4995
+      "sha256": "b6b96126b121dd6099b7a78fc7ab8df400460c2dd0131bb61cedf780aa431c25",
+      "line_count": 137,
+      "size_bytes": 5462
     },
     "src/hate/p0a_static.py": {
       "role": "implementation",
@@ -11079,9 +11079,9 @@
     "src/hate/schema_resources.py": {
       "role": "implementation",
       "caps": "docs/birdseye/caps/src.hate.schema_resources.py.json",
-      "sha256": "442829ddbf9d5777ea997e2f93af673455755f06c3e98464019e139f1d8cd75b",
-      "line_count": 92,
-      "size_bytes": 3423
+      "sha256": "03c5aae8e1038acd4345f38a19e2ffe52b52fb25c252768832bb4fdaca806d04",
+      "line_count": 100,
+      "size_bytes": 3635
     },
     "src/hate/schema_validator.py": {
       "role": "implementation",
@@ -12101,9 +12101,9 @@
     "tests/test_p0a.py": {
       "role": "test",
       "caps": "docs/birdseye/caps/tests.test_p0a.py.json",
-      "sha256": "982060adc84dd7d3c5c72ec0a3bdc7fbbf25e8b61a0b39e645670d955579ccd4",
-      "line_count": 695,
-      "size_bytes": 34139
+      "sha256": "d7a8871a36ab099a4a287f8cf67a785e4ffe5be201f042ecc0c906cab4f87c96",
+      "line_count": 717,
+      "size_bytes": 35065
     },
     "tests/test_p0a_execution_metadata.py": {
       "role": "test",

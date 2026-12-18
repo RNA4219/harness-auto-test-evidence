@@ -60,9 +60,17 @@ def validate_schema_instance(
     *,
     schema_root: Path | None = None,
 ) -> list[Any]:
+    return _validate_schema_instance_with_registry(value, schema, build_schema_registry(schema_root=schema_root))
+
+
+def _validate_schema_instance_with_registry(
+    value: Any,
+    schema: dict[str, Any],
+    registry: Registry[Any],
+) -> list[Any]:
     validator = Draft202012Validator(
         schema,
-        registry=build_schema_registry(schema_root=schema_root),
+        registry=registry,
         format_checker=FormatChecker(),
     )
     try:
